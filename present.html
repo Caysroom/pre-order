@@ -123,6 +123,7 @@ button.p-pic:focus-visible, button.c-pic:focus-visible { outline: 3px solid var(
 .btn.primary[aria-disabled="true"] { opacity: .4; pointer-events: none; }
 .why { font-size: 13px; padding: 10px 12px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); }
 .why:empty { display: none; }
+.inapp { display: block; margin: 12px 0 0; line-height: 1.5; } .inapp[hidden] { display: none; } .inapp .th { display: block; margin-top: 2px; } .inapp .btn { margin-top: 8px; }
 .fine { font-size: 12px; color: var(--smoke); }
 
 .bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--maroon); color: #fbefe9; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
@@ -228,19 +229,20 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
   $('root').innerHTML =
     '<div class="hero"><img id="heroImg" alt=""></div><div class="rose-bar" id="roseBar"></div>' +
     '<main class="main"><div class="col"><section class="intro"><h1 id="title"></h1><div class="tag" id="tagline"></div><p id="period"></p>' +
-    '<span class="status" id="status"></span><span class="testtag" id="testTag" hidden>Test mode</span>' +
+    '<span class="status" id="status"></span><span class="testtag" id="testTag" hidden>Test mode</span><p class="why inapp" id="inapp" hidden>Opened inside an app (IG, LINE, Facebook)? If the form asks you to sign in or won\u2019t load, tap \u22ef and choose \u201cOpen in browser\u201d. <span class="th">ถ้าเปิดจากในแอป แล้วฟอร์มให้ล็อกอินหรือไม่ขึ้น ให้กด \u22ef แล้วเลือก \u201cเปิดในเบราว์เซอร์\u201d</span> <button class="btn" type="button" id="copyLink">Copy page link</button></p>' +
     '<div class="notice"><h2>How to order · วิธีสั่งซื้อ</h2><ol id="noticeList"></ol></div></section><div id="groups" class="col"></div></div>' +
     '<aside class="receipt" id="summary" aria-labelledby="rh"><div class="r-head"><h2 id="rh">Your order</h2><span id="rCount">0 items</span></div><div class="r-body">' +
     '<div class="r-lines" id="lines"></div><div class="r-sum"><div class="r-line"><span>Items · สินค้า</span><span id="sub">0</span></div>' +
     '<div class="r-line"><span>Delivery in Thailand · ค่าส่ง</span><span>Free</span></div></div>' +
     '<div class="r-total"><span><strong>Total to pay</strong><br><span class="cur">ยอดที่ต้องชำระ (THB)</span></span><span class="big" id="total">0</span></div>' +
     '<div class="row"><button class="btn" type="button" id="copyTotal">Copy total</button><button class="btn" type="button" id="copySummary">Copy order summary</button></div>' +
-    '<a class="btn primary" id="go" target="_blank" rel="noopener" aria-disabled="true">Continue to order form →</a><p class="why" id="why" role="status"></p>' +
+    '<a class="btn primary" id="go" aria-disabled="true">Continue to order form →</a><p class="why" id="why" role="status"></p>' +
     '<p class="fine">In the form, accept the terms first. Your items and this total are then filled in for you. Please check them before paying.<span class="th">ในฟอร์ม กดยอมรับเงื่อนไขก่อน ระบบจะกรอกสินค้าและยอดชำระให้อัตโนมัติ กรุณาตรวจสอบก่อนชำระเงิน</span></p>' +
     '</div></aside></main>' +
     '<div class="bar" id="bar"><div class="bar-in"><div><div class="lbl" id="barCount">0 items</div><div class="amt" id="barTotal">0 THB</div></div><a href="#summary">Review order ↓</a></div></div>' +
     '<div class="foot" id="foot"></div><div class="toast" id="toast" hidden></div>';
   $('testTag').hidden = !TEST;
+  if (/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|TikTok|musical_ly|Bytedance|Twitter|KAKAOTALK|MicroMessenger|Messenger/i.test(navigator.userAgent || '')) $('inapp').hidden = false;
 
   /* ---------- render everything from data D ---------- */
   var VIEW = DATA, editing = false;
@@ -376,6 +378,7 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
   }
   $('copyTotal').onclick = function () { copy(String(totals().total), 'Total copied · คัดลอกยอดแล้ว'); };
   $('copySummary').onclick = function () { copy(summaryText(totals()), 'Order summary copied · คัดลอกแล้ว'); };
+  $('copyLink').onclick = function () { copy(location.origin + location.pathname, 'Link copied · คัดลอกลิงก์แล้ว'); };
 
   /* ---------- live stock from the published sheet (CSV with Key + Left columns) ---------- */
   function parseCSV(t) {
@@ -422,26 +425,27 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
   /* re-check stock the moment the customer continues to the form */
   var checking = false;
   function lineKey() { return JSON.stringify(totals().lines.map(function (l) { return [l.r[2], l.q]; })); }
+  var GO_LABEL = 'Continue to order form \u2192';
+  function goBusy(on) { var go = $('go'); go.textContent = on ? 'Checking stock\u2026 \u00b7 \u0e01\u0e33\u0e25\u0e31\u0e07\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e2a\u0e15\u0e47\u0e2d\u0e01' : GO_LABEL; if (on) go.setAttribute('aria-busy', 'true'); else go.removeAttribute('aria-busy'); }
+  /* the form opens in the SAME tab: in-app browsers (IG, LINE, Facebook) break on new windows. Picks stay saved, so Back works. */
   $('go').addEventListener('click', function (e) {
     var go = $('go');
     if (go.getAttribute('aria-disabled') === 'true' || !go.href) { e.preventDefault(); return; }
     if (!liveURL() && !stockURL()) return;
-    e.preventDefault(); if (checking) return; checking = true;
-    var before = lineKey(), w = null;
-    try { w = window.open('', '_blank'); if (w) { w.document.title = 'CAYS · checking stock'; w.document.body.innerHTML = '<p style="font:16px sans-serif;padding:24px;color:#3a1616">Checking stock… · กำลังตรวจสอบสต็อก</p>'; } } catch (x) {}
+    e.preventDefault(); if (checking) return; checking = true; goBusy(true);
+    var before = lineKey();
     fetchStock(4000).then(function (changed) { if (changed) render(); }, function () {}).then(function () {
       checking = false;
       if (lineKey() !== before) {
-        if (w) { try { w.close(); } catch (x) {} }
-        toast('Some sizes just sold out, so your order was updated. Please check it before continuing. · บางรายการเพิ่งหมด ระบบปรับรายการให้แล้ว กรุณาตรวจสอบก่อนดำเนินการต่อ', 7000);
+        goBusy(false);
+        toast('Some sizes just sold out, so your order was updated. Please check it before continuing. \u00b7 \u0e1a\u0e32\u0e07\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e40\u0e1e\u0e34\u0e48\u0e07\u0e2b\u0e21\u0e14 \u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e23\u0e31\u0e1a\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e43\u0e2b\u0e49\u0e41\u0e25\u0e49\u0e27 \u0e01\u0e23\u0e38\u0e13\u0e32\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e01\u0e48\u0e2d\u0e19\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e01\u0e32\u0e23\u0e15\u0e48\u0e2d', 7000);
         var r = $('lines'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return;
       }
-      var link = formLink(totals());
-      if (w) { try { w.location.href = link; return; } catch (x) {} }
-      location.href = link;
+      location.href = formLink(totals());
     });
   });
+  window.addEventListener('pageshow', function (ev) { checking = false; goBusy(false); if (ev.persisted) loadStock(); });
 
   render();
   loadStock();

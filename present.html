@@ -420,7 +420,8 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
     var first = live ? fromLive().catch(fromCsv) : fromCsv();
     return first.then(function (next) { var changed = !stockOK || JSON.stringify(next) !== JSON.stringify(STOCK); STOCK = next; stockOK = true; return changed; });
   }
-  function loadStock() { fetchStock(8000).then(function (changed) { if (changed) render(); }, function () { /* keep the last numbers; the page still works */ }); }
+  var lastFetch = 0;
+  function loadStock() { lastFetch = Date.now(); fetchStock(8000).then(function (changed) { if (changed) render(); }, function () { /* keep the last numbers; the page still works */ }); }
 
   /* re-check stock the moment the customer continues to the form */
   var checking = false;
@@ -450,8 +451,9 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
   render();
   loadStock();
   setInterval(function () { paintStatus(); update(); }, 30000);
-  setInterval(function () { if (!document.hidden) loadStock(); }, 90000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) loadStock(); });
+  /* refresh every 2–3 minutes at a random moment, so a crowd of open pages never asks at the same second */
+  (function tick() { setTimeout(function () { if (!document.hidden) loadStock(); tick(); }, 120000 + Math.random() * 60000); })();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - lastFetch > 30000) loadStock(); });
 
   /* =====================================================================
      EDITOR — only where the Claude preview lets this viewer republish.

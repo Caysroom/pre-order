@@ -80,6 +80,12 @@ button.p-pic:focus-visible, button.c-pic:focus-visible { outline: 3px solid var(
 .pill.tba { color: var(--warn); background: var(--warn-bg); }
 .pill.out { color: #9a6b5f; background: #efe4e0; letter-spacing: .08em; text-transform: uppercase; }
 .pill.hid { color: var(--smoke); background: var(--line); }
+.pill.pre { display: inline-block; margin-top: 6px; color: var(--rose-dark); background: var(--rose-pale); letter-spacing: .06em; text-transform: uppercase; }
+.p-pre { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--rose-dark); }
+.p-pre .th { color: var(--rose-dark); font-weight: 500; }
+.r-pre { font-size: 12.5px; padding: 9px 12px; border-radius: 8px; background: var(--rose-pale); color: var(--rose-dark); font-weight: 600; }
+.r-pre .th { color: var(--rose-dark); font-weight: 500; }
+.r-pre[hidden] { display: none; }
 .colour { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 .c-name { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
 .c-name .thn { font-weight: 500; color: var(--smoke); font-size: 13px; }
@@ -199,7 +205,7 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
 </head>
 <body>
 <div id="root"></div>
-<script type="application/json" id="cays-data">{"key":"present","collection":"Present Collection","tagline":"Make your “present” precious.","period":"Pre-order 8 Dec 21:00 – 13 Dec 23:59 (Thai time) · พรีออเดอร์ 8 ธ.ค. 21:00 – 13 ธ.ค. 23:59 น.","opens":"2026-12-08T14:00:00.000Z","closes":"2026-12-08T15:24:00.000Z","maxQ":5,"header":"img/present/header.jpg","bar":[],"steps":[["Pick your items below.","เลือกสินค้าด้านล่าง"],["Check the total in “Your order”. Delivery in Thailand is free.","ตรวจสอบยอดรวมใน “Your order” จัดส่งในไทยฟรี"],["Tap “Continue to order form”. Accept the terms, and your items and the amount to pay are filled in for you.","กด “Continue to order form” กดยอมรับเงื่อนไข ระบบจะกรอกสินค้าและยอดที่ต้องชำระให้อัตโนมัติ"],["Pay the exact total, then attach your slip in the form.","ชำระตามยอดรวม แล้วแนบสลิปในฟอร์ม"]],"footer":"Prices in Thai Baht (THB) · Delivery within Thailand only · Overseas pupus can use a Thai cargo address in the form","form":{"url":"https://docs.google.com/forms/d/e/1FAIpQLSfymswDN08ZBrGtYSDqXsxCqO7aaUFWOQftC2OyDxPYdzeK5Q/viewform","amount":"entry.24180669"},"stock":{"url":"https://docs.google.com/spreadsheets/d/e/2PACX-1vQ209sMoN450_fbcDaqHHtj-LyeEfOFBODXH2q-xrgLFoFCLWMX73OG9aFuVDyuTSSG3ouA9fAILv53/pub?gid=0&single=true&output=csv","live":"https://script.google.com/macros/s/AKfycbxlu3C8zLJwSJGBwQPkKMV2Q0bgBx0UByeQ44T9BU8n0-kX7pVSmBJhnMnHqEXC0T1Y/exec"},"groups":[{"title":"Present Collection","th":"เลือกสินค้า","products":[{"code":"SW","name":"The Unsettling Sweater","th":"สเวตเตอร์","price":1590,"photo":"img/v2/sweater.jpg","sub":"Sizes S / M / L","colours":[{"name":"Ice Blue","th":"ฟ้า","swatch":"#8db6dd","photo":"img/v2/sweater-iceblue.jpg","rows":[["Ice Blue - S","S","entry.843784753"],["Ice Blue - M","M","entry.424576958"],["Ice Blue - L","L","entry.1900937935"]]},{"name":"Ember Red","th":"แดง","swatch":"#7c2430","photo":"img/v2/sweater-emberred.jpg","rows":[["Ember Red - S","S","entry.615575180"],["Ember Red - M","M","entry.593338176"],["Ember Red - L","L","entry.964002823"]]}]},{"code":"SO","name":"White Snowy Socks","th":"ถุงเท้า","price":190,"photo":"img/v2/socks.jpg","sub":"cays logo front & back","colours":[{"rows":[["White Snowy Socks","Qty","entry.2053677807"]]}]},{"code":"TB","name":"Monday Tote Bag","th":"กระเป๋าผ้าแคนวาส","price":890,"photo":"img/v2/tote.jpg","sub":"Canvas bag","colours":[{"rows":[["Monday Tote Bag","Qty","entry.2009100153"]]}]},{"code":"CS","name":"Cayshie","th":"ตุ๊กตาพวงกุญแจ cays","price":790,"photo":"img/v2/cayshie.jpg","sub":"Plushie keychain","colours":[{"rows":[["Cayshie","Qty","entry.718131981"]]}]}]},{"title":"From past collections","th":"สินค้าคอลเลกชันเก่า","note":["",""],"products":[{"code":"AB","name":"Autumn Boxy Tee","th":"Autumn collection","price":1090,"photo":"img/v2/autumn.jpg","sub":"Walnut M / L · Forest S / M / L","colours":[{"name":"Walnut","th":"","swatch":"#efe8d8","photo":"img/v2/autumn-walnut.jpg","rows":[["Walnut - M","M","entry.777467682"],["Walnut - L","L","entry.449510219"]]},{"name":"Forest","th":"","swatch":"#3f5a3c","photo":"img/v2/autumn-forest.jpg","rows":[["Forest - S","S","entry.2022840850"],["Forest - M","M","entry.1751299523"],["Forest - L","L","entry.1574181853"]]}]},{"code":"BT","name":"Sailing Baby Tee","th":"Foggy collection","price":750,"photo":"img/v2/babytee.jpg","sub":"Sizes S / M / L","colours":[{"name":"Day","th":"ขาว","swatch":"#f4f1ea","photo":"img/v2/babytee-day.jpg","rows":[["Day - S","S","entry.234271581"],["Day - M","M","entry.584657671"],["Day - L","L","entry.1774599586"]]},{"name":"Night","th":"กรมท่า","swatch":"#1d2340","photo":"img/v2/babytee-night.jpg","rows":[["Night - S","S","entry.223043919"],["Night - M","M","entry.249570054"]]}]},{"code":"MO","name":"Mist Oversize Tee","th":"Foggy collection","price":1090,"photo":"img/v2/mist.jpg","sub":"Colour Sea (light blue) · Size S only","colours":[{"rows":[["S","S","entry.1522877382"]]}]}]}]}</script>
+<script type="application/json" id="cays-data">{"key":"present","collection":"Present Collection","tagline":"Make your “present” precious.","period":"Pre-order round 2 · 10 Dec 21:00 – 13 Dec 23:59 (Thai time) · พรีออเดอร์รอบ 2 · 10 ธ.ค. 21:00 – 13 ธ.ค. 23:59 น.","opens":"2026-12-10T14:00:00.000Z","closes":"2026-12-13T16:59:00.000Z","maxQ":5,"preNote":{"mixed":["Ready items ship first, from 15 Jan 2027. Pre-order items follow when production is done (60–75 working days).","สินค้าพร้อมส่งจะส่งก่อน เริ่ม 15 ม.ค. 2570 สินค้าพรีออเดอร์ส่งตามเมื่อผลิตเสร็จ (60–75 วันทำการ)"],"only":["Pre-order items ship when production is done (60–75 working days).","สินค้าพรีออเดอร์จัดส่งเมื่อผลิตเสร็จ ภายใน 60–75 วันทำการ"]},"header":"img/present/header.jpg","bar":[],"steps":[["Pick your items below.","เลือกสินค้าด้านล่าง"],["Check the total in “Your order”. Delivery in Thailand is free.","ตรวจสอบยอดรวมใน “Your order” จัดส่งในไทยฟรี"],["Tap “Continue to order form”. Accept the terms, and your items and the amount to pay are filled in for you.","กด “Continue to order form” กดยอมรับเงื่อนไข ระบบจะกรอกสินค้าและยอดที่ต้องชำระให้อัตโนมัติ"],["Pay the exact total, then attach your slip in the form.","ชำระตามยอดรวม แล้วแนบสลิปในฟอร์ม"]],"footer":"Prices in Thai Baht (THB) · Delivery within Thailand only · Overseas pupus can use a Thai cargo address in the form","form":{"url":"https://docs.google.com/forms/d/e/1FAIpQLSfymswDN08ZBrGtYSDqXsxCqO7aaUFWOQftC2OyDxPYdzeK5Q/viewform","amount":"entry.24180669"},"stock":{"url":"https://docs.google.com/spreadsheets/d/e/2PACX-1vQ209sMoN450_fbcDaqHHtj-LyeEfOFBODXH2q-xrgLFoFCLWMX73OG9aFuVDyuTSSG3ouA9fAILv53/pub?gid=0&single=true&output=csv","live":"https://script.google.com/macros/s/AKfycbxlu3C8zLJwSJGBwQPkKMV2Q0bgBx0UByeQ44T9BU8n0-kX7pVSmBJhnMnHqEXC0T1Y/exec"},"groups":[{"title":"Present Collection","th":"เลือกสินค้า","note":["Cayshie and the socks are new production this round. They ship within 60–75 working days. Ordering them with other items? The ready items ship first, from 15 Jan 2027.","Cayshie และถุงเท้ารอบนี้เป็นการผลิตใหม่ จัดส่งภายใน 60–75 วันทำการ ถ้าสั่งรวมกับสินค้าอื่น จะส่งสินค้าพร้อมส่งก่อน เริ่ม 15 ม.ค. 2570"],"products":[{"code":"SW","name":"The Unsettling Sweater","th":"สเวตเตอร์","price":1590,"photo":"img/v2/sweater.jpg","sub":"Sizes S / M / L","colours":[{"name":"Ice Blue","th":"ฟ้า","swatch":"#8db6dd","photo":"img/v2/sweater-iceblue.jpg","rows":[["Ice Blue - S","S","entry.843784753"],["Ice Blue - M","M","entry.424576958"],["Ice Blue - L","L","entry.1900937935"]]},{"name":"Ember Red","th":"แดง","swatch":"#7c2430","photo":"img/v2/sweater-emberred.jpg","rows":[["Ember Red - S","S","entry.615575180"],["Ember Red - M","M","entry.593338176"],["Ember Red - L","L","entry.964002823"]]}]},{"code":"SO","name":"White Snowy Socks","th":"ถุงเท้า","price":190,"photo":"img/v2/socks.jpg","sub":"cays logo front & back","pre":["Pre-order · new production, ships within 60–75 working days","พรีออเดอร์ · ผลิตใหม่ จัดส่งภายใน 60–75 วันทำการ"],"colours":[{"rows":[["White Snowy Socks","Qty","entry.2053677807"]]}]},{"code":"TB","name":"Monday Tote Bag","th":"กระเป๋าผ้าแคนวาส","price":890,"photo":"img/v2/tote.jpg","sub":"Canvas bag","colours":[{"rows":[["Monday Tote Bag","Qty","entry.2009100153"]]}]},{"code":"CS","name":"Cayshie","th":"ตุ๊กตาพวงกุญแจ cays","price":790,"photo":"img/v2/cayshie.jpg","sub":"Plushie keychain","pre":["Pre-order · new production, ships within 60–75 working days","พรีออเดอร์ · ผลิตใหม่ จัดส่งภายใน 60–75 วันทำการ"],"colours":[{"rows":[["Cayshie","Qty","entry.2077610301"]]}]}]},{"title":"From past collections","th":"สินค้าคอลเลกชันเก่า","note":["",""],"products":[{"code":"AB","name":"Autumn Boxy Tee","th":"Autumn collection","price":1090,"photo":"img/v2/autumn.jpg","sub":"Walnut M / L · Forest S / M / L","colours":[{"name":"Walnut","th":"","swatch":"#efe8d8","photo":"img/v2/autumn-walnut.jpg","rows":[["Walnut - M","M","entry.777467682"],["Walnut - L","L","entry.449510219"]]},{"name":"Forest","th":"","swatch":"#3f5a3c","photo":"img/v2/autumn-forest.jpg","rows":[["Forest - S","S","entry.2022840850"],["Forest - M","M","entry.1751299523"],["Forest - L","L","entry.1574181853"]]}]},{"code":"BT","name":"Sailing Baby Tee","th":"Foggy collection","price":750,"photo":"img/v2/babytee.jpg","sub":"Sizes S / M / L","colours":[{"name":"Day","th":"ขาว","swatch":"#f4f1ea","photo":"img/v2/babytee-day.jpg","rows":[["Day - S","S","entry.234271581"],["Day - M","M","entry.584657671"],["Day - L","L","entry.1774599586"]]},{"name":"Night","th":"กรมท่า","swatch":"#1d2340","photo":"img/v2/babytee-night.jpg","rows":[["Night - S","S","entry.223043919"],["Night - M","M","entry.249570054"]]}]},{"code":"MO","name":"Mist Oversize Tee","th":"Foggy collection","price":1090,"photo":"img/v2/mist.jpg","sub":"Colour Sea (light blue) · Size S only","colours":[{"rows":[["S","S","entry.1522877382"]]}]}]}]}</script>
 <script id="app-js">
 (function () {
   'use strict';
@@ -216,13 +222,16 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
   function hasPrice(p) { return typeof p.price === 'number' && isFinite(p.price) && p.price >= 0; }
   function key(p, r) { return p.code + '|' + r[0]; }
   /* live stock: entry number -> pieces left, read from the published stock sheet (optional) */
-  var STOCK = {}, stockOK = false;
-  function stockOf(r) { return stockOK && Object.prototype.hasOwnProperty.call(STOCK, r[2]) ? STOCK[r[2]] : null; }
+  var STOCK = {}, stockOK = false, PRE = {};
+  /* pre-order items (made to order): never limited by stock, never shown as sold out by the stock numbers */
+  function isPre(p) { return !!(p && p.pre && (p.pre[0] || p.pre[1])); }
+  function markPre(D) { PRE = {}; allProducts(D).forEach(function (p) { if (isPre(p)) p.colours.forEach(function (c) { c.rows.forEach(function (r) { PRE[r[2]] = 1; }); }); }); }
+  function stockOf(r) { if (PRE[r[2]]) return null; return stockOK && Object.prototype.hasOwnProperty.call(STOCK, r[2]) ? STOCK[r[2]] : null; }
   function rowMax(r, maxQ) { var s = stockOf(r); return s === null ? maxQ : Math.max(0, Math.min(maxQ, Math.floor(s))); }
   function rowOut(p, r) { var s = stockOf(r); return !!p.soldOut || !!r[3] || (s !== null && s <= 0); }
   function canOrder(p, r) { return !p.hidden && hasPrice(p) && !rowOut(p, r); }
   function sizeLabel(r) { return r[1] === 'Qty' ? 'Quantity' : 'Size ' + r[1]; }
-  function lineName(p, c, r) { var bits = [c.name, r[1] === 'Qty' ? '' : r[1]].filter(Boolean); return p.name + (bits.length ? ' · ' + bits.join(' ') : ''); }
+  function lineName(p, c, r) { var bits = [c.name, r[1] === 'Qty' ? '' : r[1]].filter(Boolean); return p.name + (bits.length ? ' · ' + bits.join(' ') : '') + (isPre(p) ? ' (pre-order)' : ''); }
   function allProducts(D) { var out = []; D.groups.forEach(function (g) { g.products.forEach(function (p) { out.push(p); }); }); return out; }
 
   /* ---------- customer picks (kept on this device) ---------- */
@@ -238,7 +247,7 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
     '<span class="status" id="status"></span><span class="testtag" id="testTag" hidden>Test mode</span><p class="why inapp" id="inapp" hidden>Opened inside an app (IG, LINE, Facebook)? If the form asks you to sign in or won\u2019t load, tap \u22ef and choose \u201cOpen in browser\u201d. <span class="th">ถ้าเปิดจากในแอป แล้วฟอร์มให้ล็อกอินหรือไม่ขึ้น ให้กด \u22ef แล้วเลือก \u201cเปิดในเบราว์เซอร์\u201d</span> <button class="btn" type="button" id="copyLink">Copy page link</button></p>' +
     '<div class="notice"><h2>How to order · วิธีสั่งซื้อ</h2><ol id="noticeList"></ol></div></section><div id="groups" class="col"></div></div>' +
     '<aside class="receipt" id="summary" aria-labelledby="rh"><div class="r-head"><h2 id="rh">Your order</h2><span id="rCount">0 items</span></div><div class="r-body">' +
-    '<div class="r-lines" id="lines"></div><div class="r-sum"><div class="r-line"><span>Items · สินค้า</span><span id="sub">0</span></div>' +
+    '<div class="r-lines" id="lines"></div><div class="r-pre" id="preNote" hidden></div><div class="r-sum"><div class="r-line"><span>Items · สินค้า</span><span id="sub">0</span></div>' +
     '<div class="r-line"><span>Delivery in Thailand · ค่าส่ง</span><span>Free</span></div></div>' +
     '<div class="r-total"><span><strong>Total to pay</strong><br><span class="cur">ยอดที่ต้องชำระ (THB)</span></span><span class="big" id="total">0</span></div>' +
     '<div class="row"><button class="btn" type="button" id="copyTotal">Copy total</button><button class="btn" type="button" id="copySummary">Copy order summary</button></div>' +
@@ -264,6 +273,7 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
   }
   function render() {
     var D = VIEW;
+    markPre(D);
     document.title = 'CAYS · ' + D.collection + ' · Pre-order';
     var hs = safeSrc(D.header); $('heroImg').hidden = !hs; if (hs) $('heroImg').src = hs; $('heroImg').alt = D.collection;
     var rb = $('roseBar'); rb.innerHTML = ''; (D.bar || []).filter(Boolean).forEach(function (t, i) { if (i) rb.appendChild(el('span', 'dot', '·')); rb.appendChild(el('span', null, t)); });
@@ -285,13 +295,15 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
         var ps = safeSrc(p.photo), card = el('article', 'product' + (p.hidden ? ' is-hidden' : '')), top = el('div', 'p-top'), pic = el(ps ? 'button' : 'div', 'p-pic');
         if (ps) { pic.type = 'button'; pic.setAttribute('aria-label', 'View larger photo: ' + p.name); var im = el('img'); im.src = ps; im.alt = p.name; im.loading = 'lazy'; pic.appendChild(im); pic.onclick = function () { zoom(ps, p.name, pic); }; } else pic.textContent = '🎁';
         top.appendChild(pic);
-        var nm = el('div'); nm.appendChild(el('div', 'p-name', p.name)); nm.appendChild(el('div', 'p-sub', [p.th, p.sub].filter(Boolean).join(' · '))); top.appendChild(nm);
+        var nm = el('div'); nm.appendChild(el('div', 'p-name', p.name)); nm.appendChild(el('div', 'p-sub', [p.th, p.sub].filter(Boolean).join(' · ')));
+        if (isPre(p)) { var pl = el('div', 'p-pre', p.pre[0] || ''); if (p.pre[1]) pl.appendChild(el('span', 'th', p.pre[1])); nm.appendChild(pl); }
+        top.appendChild(nm);
         var pr = el('div', 'p-price');
         var allOut = p.colours.every(function (c) { return c.rows.every(function (r) { return rowOut(p, r); }); });
         if (p.hidden) pr.appendChild(el('span', 'pill hid', 'Hidden'));
         else if (p.soldOut || allOut) pr.appendChild(el('span', 'pill out', 'Sold out'));
         else if (!hasPrice(p)) pr.appendChild(el('span', 'pill tba', 'Price coming soon'));
-        else { pr.textContent = fmt(p.price); pr.appendChild(el('small', null, 'THB')); }
+        else { pr.textContent = fmt(p.price); pr.appendChild(el('small', null, 'THB')); if (isPre(p)) pr.appendChild(el('span', 'pill pre', 'Pre-order')); }
         top.appendChild(pr); card.appendChild(top);
         p.colours.forEach(function (c) {
           var box = el('div', 'colour');
@@ -358,6 +370,10 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
     var lb = $('lines'); lb.innerHTML = '';
     if (!t.lines.length) lb.appendChild(el('div', 'r-empty', 'Nothing yet. Tap + on the items you want.'));
     t.lines.forEach(function (l) { var r = el('div', 'r-line'); r.appendChild(el('span', null, l.q + ' × ' + lineName(l.p, l.c, l.r))); r.appendChild(el('span', null, fmt(l.amt))); lb.appendChild(r); });
+    var nPre = t.lines.filter(function (l) { return isPre(l.p); }).length, pn = $('preNote'), PN = VIEW.preNote || {};
+    var pt = !nPre ? null : nPre < t.lines.length ? PN.mixed : PN.only;
+    pn.innerHTML = ''; pn.hidden = !(pt && (pt[0] || pt[1]));
+    if (!pn.hidden) { pn.appendChild(document.createTextNode(pt[0] || '')); if (pt[1]) pn.appendChild(el('span', 'th', pt[1])); }
     $('sub').textContent = fmt(t.total); $('total').textContent = fmt(t.total);
     var cnt = t.items + (t.items === 1 ? ' item' : ' items');
     $('rCount').textContent = cnt; $('barCount').textContent = cnt; $('barTotal').textContent = fmt(t.total) + ' THB';

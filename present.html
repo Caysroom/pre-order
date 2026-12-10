@@ -14,6 +14,17 @@
    that changes that data and republishes the page (no code needed). */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
+/* closed screen (DATA.paused): the whole page is replaced, so customers see nothing to order. ?test=1 still shows the page */
+.closed { min-height: 100vh; display: flex; flex-direction: column; background: var(--cream); }
+.closed-main { flex: 1; display: grid; place-items: center; padding: 48px 20px 72px; }
+.closed-card { width: 100%; max-width: 520px; text-align: center; background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 40px 28px 36px; }
+.closed-kicker { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--rose); }
+.closed-card h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 7vw, 46px); line-height: 1.08; color: var(--maroon); margin-top: 12px; }
+.closed-th { font-size: 19px; font-weight: 600; color: var(--rose-dark); margin-top: 6px; }
+.closed-line { width: 48px; height: 2px; background: var(--gold); margin: 22px auto 18px; border-radius: 2px; }
+.closed-msg { color: var(--smoke); font-size: 15px; line-height: 1.6; }
+.closed-msg span { display: block; margin-top: 4px; }
+.closed-msg .nw { display: inline-block; white-space: nowrap; }
 :root {
   --maroon: #3a1616; --rose: #893f43; --rose-dark: #6e2f33; --rose-pale: #f3e1df;
   --cream: #f6efe6; --paper: #fffaf4; --gold: #dca440; --ink: #2a1a1a; --smoke: #6e5f5a; --line: #eadfd4;
@@ -211,6 +222,16 @@ body.editing .hero img, body.editing .rose-bar { margin-right: 440px; }
   'use strict';
   var DATA = JSON.parse(document.getElementById('cays-data').textContent);
   var TEST = /[?&]test=1\b/.test(location.search) || location.hash === '#test';
+  /* temporarily closed: show only the closed screen (the team can still open the page with ?test=1) */
+  if (DATA.paused && !TEST) {
+    var PT = DATA.pausedText || {}, hs0 = safeSrc(DATA.header), msg = PT.msg || ['We\u2019re getting the next round ready. Please check back soon.', 'กำลังเตรียมรอบถัดไป กรุณากลับมาใหม่อีกครั้ง'];
+    document.title = (DATA.collection || 'CAYS') + ' \u00b7 ' + (PT.title || 'Temporarily closed');
+    document.getElementById('root').innerHTML = '<div class="closed">' + (hs0 ? '<div class="hero"><img src="' + hs0 + '" alt="' + esc(DATA.collection || '') + '"></div>' : '') +
+      '<main class="closed-main"><div class="closed-card"><div class="closed-kicker">' + esc(DATA.collection || '') + '</div>' +
+      '<h1>' + esc(PT.title || 'Temporarily closed') + '</h1><p class="closed-th">' + esc(PT.th || 'ปิดรับชั่วคราว') + '</p><div class="closed-line"></div>' +
+      '<p class="closed-msg">' + esc(msg[0] || '') + (msg[1] ? '<span>' + String(msg[1]).split(' ').map(function (w) { return '<b class="nw" style="font-weight:inherit">' + esc(w) + '</b>'; }).join(' ') + '</span>' : '') + '</p></div></main></div>';
+    return;
+  }
   var HEAD = '<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<meta name="robots" content="noindex">\n<title>%TITLE%</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">';
 
   /* ---------- helpers ---------- */
